@@ -1,0 +1,276 @@
+{
+  "fecha_ejecucion": "2026-12-14 18:19:08",
+  "entorno": {
+    "spark_version": "4.0.5",
+    "num_cores": 2,
+    "shuffle_partitions_optimo": 6,
+    "ram_total_gb": 12.67,
+    "prueba_resiliencia": {
+      "resultado": "RECUPERADO_OK",
+      "intentos_necesarios": 2
+    }
+  },
+  "calidad_silver_24m": {
+    "total_bruto_bronze": 260663,
+    "duplicados_eliminados": 21506,
+    "total_tras_dedup": 239157,
+    "errores_fecha": 8717,
+    "errores_codigo_localidad": 604,
+    "errores_tipo_incidente": 0,
+    "nulos_edad_normalizada": 75662,
+    "registros_validos_silver": 229888,
+    "verificacion_post_escritura_ok": true,
+    "tasa_exito_pct": 96.12,
+    "meses_efectivos": 24,
+    "rango_meses": "2024-08 a 2026-10",
+    "tam_csv_bronze_mb": 31.828,
+    "tam_parquet_silver_mb": 4.394,
+    "factor_compresion_x": 7.24,
+    "reduccion_espacio_pct": 86.19,
+    "tiempo_escritura_silver_s": 4.445
+  },
+  "optimizaciones_spark": [
+    {
+      "Tecnica": "Particionamiento Shuffle",
+      "Base_Sin_Opt_s": 2.5885,
+      "Std_Base_s": 0.7997,
+      "Optimizado_s": 0.6245,
+      "Std_Opt_s": 0.0176,
+      "Mejora_pct": 75.9,
+      "Detalle": "200 vs 6 particiones"
+    },
+    {
+      "Tecnica": "Join con Dimensión",
+      "Base_Sin_Opt_s": 1.0971,
+      "Std_Base_s": 0.0553,
+      "Optimizado_s": 1.0614,
+      "Std_Opt_s": 0.1641,
+      "Mejora_pct": 3.3,
+      "Detalle": "SortMerge/Shuffle vs BroadcastHashJoin"
+    },
+    {
+      "Tecnica": "Caché (3 consultas)",
+      "Base_Sin_Opt_s": 1.6059,
+      "Std_Base_s": 0.1575,
+      "Optimizado_s": 0.8177,
+      "Std_Opt_s": 0.1868,
+      "Mejora_pct": 49.1,
+      "Detalle": "Relectura disco vs persist(MEMORY_AND_DISK)"
+    }
+  ],
+  "benchmark_formatos": [
+    {
+      "Formato": "CSV",
+      "Escritura_s": 1.5665,
+      "Lectura_Analitica_s": 0.6245,
+      "Std_Lectura_s": 0.0281,
+      "Tamano_MB": 15.579,
+      "Compresion_vs_CSV_x": 1.0
+    },
+    {
+      "Formato": "JSON",
+      "Escritura_s": 1.388,
+      "Lectura_Analitica_s": 2.3607,
+      "Std_Lectura_s": 0.3143,
+      "Tamano_MB": 37.855,
+      "Compresion_vs_CSV_x": 0.41
+    },
+    {
+      "Formato": "ORC (Snappy)",
+      "Escritura_s": 1.2782,
+      "Lectura_Analitica_s": 0.3427,
+      "Std_Lectura_s": 0.0037,
+      "Tamano_MB": 2.12,
+      "Compresion_vs_CSV_x": 7.35
+    },
+    {
+      "Formato": "Parquet (Snappy)",
+      "Escritura_s": 1.0669,
+      "Lectura_Analitica_s": 0.5284,
+      "Std_Lectura_s": 0.0279,
+      "Tamano_MB": 1.855,
+      "Compresion_vs_CSV_x": 8.4
+    }
+  ],
+  "benchmark_motores": [
+    {
+      "Motor": "CSV + Polars (Lazy)",
+      "Tiempo_Prom_Consulta_s": 0.0808,
+      "Tiempo_Total_3Q_s": 0.2424,
+      "Std_Promedio_s": 0.0029,
+      "RAM_Sistema_Pico_GB": 3.335,
+      "Factor_vs_PySpark": 0.1
+    },
+    {
+      "Motor": "SQLite (Indexado)",
+      "Tiempo_Prom_Consulta_s": 0.2152,
+      "Tiempo_Total_3Q_s": 0.6457,
+      "Std_Promedio_s": 0.0039,
+      "RAM_Sistema_Pico_GB": 3.338,
+      "Factor_vs_PySpark": 0.28
+    },
+    {
+      "Motor": "CSV + Pandas",
+      "Tiempo_Prom_Consulta_s": 0.3435,
+      "Tiempo_Total_3Q_s": 1.0306,
+      "Std_Promedio_s": 0.0085,
+      "RAM_Sistema_Pico_GB": 3.413,
+      "Factor_vs_PySpark": 0.45
+    },
+    {
+      "Motor": "Parquet + PySpark",
+      "Tiempo_Prom_Consulta_s": 0.7717,
+      "Tiempo_Total_3Q_s": 2.315,
+      "Std_Promedio_s": 0.0574,
+      "RAM_Sistema_Pico_GB": 3.338,
+      "Factor_vs_PySpark": 1.0
+    }
+  ],
+  "sensibilidad_matriz": [
+    {
+      "Escenario": "Escenario Base (Guía Curso)",
+      "Pandas": 3.75,
+      "Polars": 4.25,
+      "SQLite": 4.05,
+      "PySpark": 3.3
+    },
+    {
+      "Escenario": "Escenario Producción Big Data (Escalabilidad 45%)",
+      "Pandas": 2.85,
+      "Polars": 3.9,
+      "SQLite": 3.45,
+      "PySpark": 3.85
+    }
+  ],
+  "escalabilidad_24m": [
+    {
+      "Volumen_pct": 25,
+      "Meses": 6,
+      "Filas": 65118,
+      "CSV_MB": 5.237,
+      "Parquet_MB": 0.524,
+      "Tiempo_s": 2.023,
+      "RAM_Pico_GB": 3.329,
+      "Throughput_reg_s": 32187.4
+    },
+    {
+      "Volumen_pct": 50,
+      "Meses": 12,
+      "Filas": 124446,
+      "CSV_MB": 10.352,
+      "Parquet_MB": 1.013,
+      "Tiempo_s": 3.229,
+      "RAM_Pico_GB": 3.336,
+      "Throughput_reg_s": 38538.3
+    },
+    {
+      "Volumen_pct": 75,
+      "Meses": 18,
+      "Filas": 178667,
+      "CSV_MB": 15.013,
+      "Parquet_MB": 1.453,
+      "Tiempo_s": 5.8,
+      "RAM_Pico_GB": 3.371,
+      "Throughput_reg_s": 30803.6
+    },
+    {
+      "Volumen_pct": 100,
+      "Meses": 24,
+      "Filas": 229888,
+      "CSV_MB": 19.398,
+      "Parquet_MB": 1.917,
+      "Tiempo_s": 5.671,
+      "RAM_Pico_GB": 3.376,
+      "Throughput_reg_s": 40536.5
+    }
+  ],
+  "proyeccion_punto_quiebre": {
+    "r2_lineal": 0.8876,
+    "pendiente_s_por_100k_filas": 2.476,
+    "intercepto_overhead_s": 0.478,
+    "bytes_por_fila_csv": 88.5,
+    "ram_total_colab_gb": 12.67,
+    "ram_pico_24m_gb": 3.38,
+    "proyeccion_3_anios_filas": 344832,
+    "proyeccion_3_anios_tiempo_s": 9.02,
+    "proyeccion_5_anios_filas": 574720,
+    "proyeccion_5_anios_tiempo_s": 14.71,
+    "punto_quiebre_ram_registros": 22557552,
+    "punto_quiebre_equivalente_anios": 196.2,
+    "formula_punto_quiebre": "(RAM_libre=9.29GB * 0.70) / (88.5 B/fila * 3.5x)"
+  },
+  "insights_negocio_24m": {
+    "total_incidentes_24m": 229888,
+    "promedio_mensual": 9578.7,
+    "anio1_12m_total": 124446,
+    "anio2_12m_total": 105442,
+    "variacion_yoy_pct": -15.27,
+    "mes_pico": {
+      "mes": "2024-08",
+      "llamadas": 13143
+    },
+    "mes_valle": {
+      "mes": "2026-02",
+      "llamadas": 8216
+    },
+    "pct_alta_critica": 82.11,
+    "top4_localidades": [
+      {
+        "LOCALIDAD": "KENNEDY",
+        "ZONA_BOGOTA": "OCCIDENTE",
+        "total_llamadas": 32584
+      },
+      {
+        "LOCALIDAD": "ENGATIVA",
+        "ZONA_BOGOTA": "OCCIDENTE",
+        "total_llamadas": 24066
+      },
+      {
+        "LOCALIDAD": "SUBA",
+        "ZONA_BOGOTA": "NORTE",
+        "total_llamadas": 23658
+      },
+      {
+        "LOCALIDAD": "BOSA",
+        "ZONA_BOGOTA": "SUR",
+        "total_llamadas": 18046
+      }
+    ],
+    "top4_localidades_pct": 42.78,
+    "top5_tipos_emergencia": [
+      {
+        "TIPO_INCIDENTE": "HERIDO - HERIDOS ACCIDENTALES",
+        "total_llamadas": 45510
+      },
+      {
+        "TIPO_INCIDENTE": "EVERES - EVENTO RESPIRATORIO",
+        "total_llamadas": 21392
+      },
+      {
+        "TIPO_INCIDENTE": "ENFERMO",
+        "total_llamadas": 20262
+      },
+      {
+        "TIPO_INCIDENTE": "INCONSCIEN - INCONSCIENTE O PARO CARDIORRESPIRATORIO",
+        "total_llamadas": 18993
+      },
+      {
+        "TIPO_INCIDENTE": "TRASTMENT - TRASTORNO MENTAL",
+        "total_llamadas": 18912
+      }
+    ],
+    "salud_mental_y_suicidio_total": 41318,
+    "salud_mental_y_suicidio_pct": 17.97,
+    "franja_pico": {
+      "dia": "Jueves",
+      "hora": 10,
+      "llamadas": 2460
+    },
+    "franja_valle": {
+      "dia": "Martes",
+      "hora": 4,
+      "llamadas": 467
+    },
+    "ratio_pico_valle": 5.27
+  }
+}

@@ -1,0 +1,16 @@
+# Datos pesados, borradores editables y archivos auxiliares locales (no se suben al repositorio)
+/evidencias/
+generar_documentos_u5.py
+GUION_VIDEO_12MIN.md
+datalake_24m/
+benchmarks_24m/
+*.csv
+*.parquet
+*.db
+*.zip
+*.docx
+*.pptx
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
